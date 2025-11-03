@@ -1,0 +1,26 @@
+meta {
+  name: GetUserGames
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://127.0.0.1:3000/api/users/38087fa7-7b09-48c8-afd9-ccd2cdd0aeed/games
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "idGame":"7721dc09-cf74-4979-8083-f83f644a667b"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

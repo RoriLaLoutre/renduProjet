@@ -1,14 +1,6 @@
 import { userGameConfigService } from "../services/indexService.js";
 
-// export async function createUserGameConfig(req, res, next) {
-//   try {
-//     const data = req.body;
-//     const newConfig = await userGameConfigService.createUserGameConfig(data);
-//     res.status(201).json(newConfig);
-//   } catch (error) {
-//     next(error);
-//   }
-// }
+
 
 export async function getUserGameConfigById(req, res, next) {
   try {

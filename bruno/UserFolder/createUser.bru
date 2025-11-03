@@ -7,12 +7,16 @@ meta {
 post {
   url: http://127.0.0.1:3000/api/users/
   body: json
-  auth: inherit
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {
   {
-    "username": "leUserQuiDoiDisparaitr",
+    "username": "user1",
     "password": "password",
     "birthDate": "2003-08-03",
     "role": "admin"

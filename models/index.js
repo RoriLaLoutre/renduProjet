@@ -6,13 +6,15 @@ const associate = () => {
 
   gameModel.belongsToMany(userModel, {
     through: userGameModel,
-    foreignKey: "id_game",
+    foreignKey: "idGame",
+    otherKey: "idUser",
     as: "user",
   });
 
   userModel.belongsToMany(gameModel, {
     through: userGameModel,
-    foreignKey: "id_user",
+    foreignKey: "idUser",
+    otherKey: "idGame",
     as: "game",
   });
 };

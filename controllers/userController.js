@@ -56,14 +56,15 @@ export async function getAllUsers(req, res, next) {
 
 export async function addGameToUser(req, res, next) {
   try {
-    const { idUser, idGame } = req.body;
+    const idUser = req.params.id || req.body.idUser;
+    const { idGame } = req.body;
     const result = await userService.addGameToUser({ idUser, idGame });
     res.status(201).json(result);
   } catch (error) {
     console.error("Impossible d'ajouter un jeu à ce user", error);
     next(error);
   }
-}
+} 
 
 export async function getUserGames(req, res, next) {
   try {
@@ -77,7 +78,8 @@ export async function getUserGames(req, res, next) {
 
 export async function removeGameFromUser(req, res, next) {
   try {
-    const { idUser, idGame } = req.body;
+    const idUser = req.params.id;       // from URL
+    const { idGame } = req.body;        // from body
     const result = await userService.removeGameFromUser({ idUser, idGame });
     res.status(200).json(result);
   } catch (error) {

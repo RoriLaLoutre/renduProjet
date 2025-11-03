@@ -12,13 +12,11 @@ const dlcSchema = new mongoose.Schema({
   },
 }, { _id: false });
 
-// Schéma principal
+// Schéma principal avec _id = idConfig
 const gameConfigSchema = new mongoose.Schema({
-  idConfig: {
+  _id: {        
     type: String,
-    required: true, 
-    unique: true,
-    index: true,
+    required: true,
   },
   screen_resolution: {
     height: {
@@ -46,14 +44,14 @@ const gameConfigSchema = new mongoose.Schema({
     required: true,
     min: 0,
     max: 100,
-    default:50
+    default: 50
   },
   daltonian_mode: {
     type: Boolean,
     default: false,
     allownull: true
   },
-}, { _id: false, versionKey: false });
+}, { versionKey: false });
 
 const GameConfigModel = mongoose.model("GameConfig", gameConfigSchema);
 

@@ -1,19 +1,22 @@
 meta {
-  name: addGameToUser
+  name: AddGameToUser
   type: http
-  seq: 1
+  seq: 2
 }
 
-get {
-  url: http://127.0.0.1:3000/api/users/games
+post {
+  url: http://127.0.0.1:3000/api/users/38087fa7-7b09-48c8-afd9-ccd2cdd0aeed/games
   body: json
-  auth: inherit
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
 }
 
 body:json {
   {
-    "idUser":"fd9b1c66-2c2d-4e1b-a2b0-53e2e6eaf8dd",
-    "idGame":"9893caa6-5a28-4d5f-afe3-6b70c92dfa57"
+    "idGame":"7721dc09-cf74-4979-8083-f83f644a667b"
   }
 }
 

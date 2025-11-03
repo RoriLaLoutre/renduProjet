@@ -6,17 +6,17 @@ import {createUserGameConfig , deleteUserGameConfig} from "../repositories/userG
 
 
 
-export async function addGameToUser({ userId, gameId }) {
-  const configId = uuidv4();
+export async function addGameToUser({ idUser, idGame }) {
+  const idConfig = uuidv4();
 
   try {
     const userGame = await userGameModel.create({
-      idConfig: configId,
-      idUser: userId,
-      idGame: gameId,
+      idConfig: idConfig, // store uuid
+      idUser: idUser,
+      idGame: idGame,
     });
 
-    await createUserGameConfig({ idConfig: configId });
+    await createUserGameConfig({ idConfig }); // create corresponding config
 
     return userGame;
   } catch (error) {
@@ -25,20 +25,21 @@ export async function addGameToUser({ userId, gameId }) {
   }
 }
 
-export async function getUserGames(userId) {
+export async function getUserGames(idUser) {
   return await gameModel.findAll({
     include: {
       model: userModel,
-      through: userGameModel,
-      where: { idUser: userId },
+      as: "user", // 👈 correspond exactement à l'association dans models/index.js
+      through: { attributes: [] },
+      where: { user_id: idUser }, // 👈 le bon nom de colonne dans userModel
       attributes: [],
     },
   });
 }
 
-export async function removeGameFromUser({ userId, gameId }) {
+export async function removeGameFromUser({ idUser, idGame }) {
   try {
-    const link = await userGameModel.findOne({ where: { idUser : userId, idGame : gameId} });
+    const link = await userGameModel.findOne({ where: { idUser : idUser, idGame : idGame} });
     if (!link) {
       throw new Error("Ce jeu n'est pas associé à cet utilisateur");
     }
@@ -47,7 +48,7 @@ export async function removeGameFromUser({ userId, gameId }) {
 
     await deleteUserGameConfig(idConfig);
 
-    await userGameModel.destroy({ where: { idUser:userId, idGame: gameId } });
+    await userGameModel.destroy({ where: { idUser:idUser, idGame: idGame } });
 
     return { message: "Jeu retiré avec succès" };
   } catch (error) {

@@ -17,13 +17,37 @@ export async function register({ username, password, birthDate }) {
     throw new UserError.BadRequestError("Le mot de passe doit faire au moins 7 caractères");
   }
 
+  if (!birthDate) {
+    throw new UserError.BadRequestError("La date de naissance est obligatoire");
+  }
+
   const hashedPassword = await bcrypt.hash(password, 10);
-  const user = await userRepository.createUser({ username, password: hashedPassword, birthDate , role: "user" });
+  const user = await userRepository.createUser({ 
+    username, 
+    password: hashedPassword, 
+    birthDate, 
+    role: "user" 
+  });
 
-  // Create token
-  const token = jwt.sign({ userId: user.user_id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+  // Créer le token avec userId ET role
+  const token = jwt.sign(
+    { 
+      userId: user.user_id,
+      role: user.role
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JWT_EXPIRES_IN }
+  );
 
-  return { user, token };
+  // Ne jamais retourner le mot de passe hashé
+  const userResponse = {
+    user_id: user.user_id,
+    username: user.username,
+    birthDate: user.birthDate,
+    role: user.role
+  };
+
+  return { user: userResponse, token };
 }
 
 export async function login({ username, password }) {
@@ -37,7 +61,23 @@ export async function login({ username, password }) {
     throw new UserError.BadRequestError("Mot de passe incorrect");
   }
 
-  const token = jwt.sign({ userId: user.user_id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+  // Créer le token avec userId ET role
+  const token = jwt.sign(
+    { 
+      userId: user.user_id,
+      role: user.role
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: process.env.JWT_EXPIRES_IN }
+  );
 
-  return { user, token };
+  // Ne jamais retourner le mot de passe hashé
+  const userResponse = {
+    user_id: user.user_id,
+    username: user.username,
+    birthDate: user.birthDate,
+    role: user.role
+  };
+
+  return { user: userResponse, token };
 }

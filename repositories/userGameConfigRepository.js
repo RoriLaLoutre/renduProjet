@@ -2,10 +2,22 @@ import userGameConfigModel from "../models/userGameConfigModel.js"
 
 
 
-export async function createUserGameConfig(data) {
+export async function createUserGameConfig({ idConfig }) {
+  try {
+    const config = await userGameConfigModel.create({
+      _id: idConfig,  // use uuid as _id
+      screen_resolution: { height: 1080, width: 1920 },
+      completion: "0%",
+      dlc_aquired: [],
+      luminosity: 50,
+      daltonian_mode: false
+    });
 
-    const newConfig = await userGameConfigModel.create(data);
-    return newConfig;
+    return config;
+  } catch (error) {
+    console.error("Unable to create game config:", error);
+    throw error;
+  }
 }
 
 export async function getUserGameConfigById(id) {
@@ -20,7 +32,12 @@ export async function updateUserGameConfig(id, data) {
     );
 }
 
-export async function deleteUserGameConfig(id) {
-    const result = await userGameConfigModel.deleteOne({ idConfig: id });
-    return result;
+export async function deleteUserGameConfig(idConfig) {
+  try {
+    await userGameConfigModel.deleteOne({ _id: idConfig });
+    return { message: "Game config deleted" };
+  } catch (error) {
+    console.error("Unable to delete game config:", error);
+    throw error;
+  }
 }

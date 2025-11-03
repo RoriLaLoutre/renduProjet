@@ -12,9 +12,15 @@ post {
 
 body:json {
   {
-    "username": "rori",
-    "password": "superSecret123"
+    "username": "admin",
+    "password": "AdminSecurePass123!"
   }
+  
+}
+
+tests {
+  bru.setVar("token", res.body.token);
+  
 }
 
 settings {

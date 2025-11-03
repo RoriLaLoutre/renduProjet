@@ -37,8 +37,8 @@ export async function getUserById(id) {
   return {
     id : user.id,
     username : user.username,
-    password : user.password,
-    birthDate : user.birthDate
+    birthDate : user.birthDate,
+    role: user.role
   }
 }
 
@@ -59,7 +59,12 @@ export async function updateUser(id, { username, password, birthDate , role }) {
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await userRepository.updateUser(id, { username, password:hashedPassword, birthDate , role });
 
-    return user;
+    return {
+    id: user.id,
+    username: user.username,
+    birthDate: user.birthDate,
+    role: user.role
+  };
 }
 
 export async function deleteUser(id){
@@ -76,7 +81,12 @@ export async function getAllUsers(){
         throw new UserError.NotFoundError("Aucun utilisateur n'a été trouvé");
         
     }
-    return userList;
+  return userList.map(user => ({
+    user_id: user.user_id,
+    username: user.username,
+    birthDate: user.birthDate,
+    role: user.role
+  }));
 }
 
 // méthodes pour tables liés :
@@ -92,11 +102,7 @@ export async function addGameToUser({idUser , idGame}){
     if(!game){
         throw new GameError.NotFoundError("Ce jeu n'existe pas");  
     }
-    const existing = await userGameModel.findOne({ where: { idUser, idGame } });
-    if (existing){
-         throw new GameError.ConflictError("L'utilisateur possède déjà ce jeu");
-    }
-    return userGameRepository.addGameToUser({ userId: idUser, gameId: idGame })
+    return userGameRepository.addGameToUser({ idUser: idUser, idGame: idGame })
 }
 
 export async function getUserGames(id) {
