@@ -6,18 +6,13 @@ import { authorizeSelfOrAdmin } from "../middlewares/authSelfOrAdminMiddlewares.
 const router = express.Router();
 
 // basic user CRUD
-// router.post("/", userController.createUser); // testé  mais remplacé par register dans la logique d'authentification
+router.post("/",authenticateToken,authorizeSelfOrAdmin, userController.createUser); // testé  mais remplacé par register dans la logique d'authentification
 router.get("/",authenticateToken,authorizeSelfOrAdmin, userController.getAllUsers); // testé
 router.get("/:id",authenticateToken,authorizeSelfOrAdmin, userController.getUserById); // testé
 router.put("/:id",authenticateToken,authorizeSelfOrAdmin, userController.updateUser); // testé
 router.delete("/:id",authenticateToken,authorizeSelfOrAdmin, userController.deleteUser); //testé
 
 router.use(authenticateToken);
-
-// User AND Roles
-router.post("/roles",authenticateToken,authorizeSelfOrAdmin, userController.addRoleToUser);
-router.get("/:id/roles",authenticateToken,authorizeSelfOrAdmin, userController.getUserRoles);
-router.delete("/roles",authenticateToken,authorizeSelfOrAdmin, userController.removeRoleFromUser);
 
 // User AND Games
 router.post("/games",authenticateToken,authorizeSelfOrAdmin, userController.addGameToUser);

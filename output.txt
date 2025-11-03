@@ -4,6 +4,8 @@
 Contenu du fichier : .env
 
 ======================================================================================
+## oui oui un .env direct dans github , ya quoi?
+
 PORT=3000
 
 #variable pour db postgres
@@ -18,7 +20,11 @@ MONGO_HOST=localhost
 MONGO_PORT=27017
 MONGO_NAME=admin
 MONGO_USER=mongoUser
-MONGO_PASSWORD=mongoPass0
+MONGO_PASSWORD=mongoPass
+
+
+JWT_SECRET=unSecretTrèsSecret
+JWT_EXPIRES_IN=1d0
 ======================================================================================
 
 Contenu du fichier : .gitignore
@@ -26,6 +32,8 @@ Contenu du fichier : .gitignore
 ======================================================================================
 # Node.js dependencies
 node_modules/
+
+.env
 
 # Logs
 logs/
@@ -64,6 +72,80 @@ coverage/
 .eslintcache0
 ======================================================================================
 
+Contenu du fichier : bruno\authFolder\folder.bru
+
+======================================================================================
+meta {
+  name: authFolder
+  seq: 4
+}
+
+auth {
+  mode: inherit
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\authFolder\login.bru
+
+======================================================================================
+meta {
+  name: login
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://127.0.0.1:3000/api/auth/login
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "rori",
+    "password": "superSecret123"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\authFolder\register.bru
+
+======================================================================================
+meta {
+  name: register
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:3000/api/auth/register
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "rori",
+    "password": "superSecret123",
+    "birthDate": "2003-08-03"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
 Contenu du fichier : bruno\bruno.json
 
 ======================================================================================
@@ -76,6 +158,360 @@ Contenu du fichier : bruno\bruno.json
     ".git"
   ]
 }0
+======================================================================================
+
+Contenu du fichier : bruno\gameFolder\createGame.bru
+
+======================================================================================
+meta {
+  name: createGame
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:3000/api/games/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "gameName": "Minecraft",
+    "gameAgeLimit": 7
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\gameFolder\deleteGame.bru
+
+======================================================================================
+meta {
+  name: deleteGame
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://127.0.0.1:3000/api/games/{{idConfig}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  idConfig: fd94a2f0-f961-4df4-9a40-23cddb025b5f
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\gameFolder\folder.bru
+
+======================================================================================
+meta {
+  name: gameFolder
+  seq: 2
+}
+
+auth {
+  mode: inherit
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\gameFolder\getAllGames.bru
+
+======================================================================================
+meta {
+  name: getAllGames
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://127.0.0.1:3000/api/games/
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\gameFolder\getGameById.bru
+
+======================================================================================
+meta {
+  name: getGameById
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://127.0.0.1:3000/api/games/{{idGame}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  idGame: 9893caa6-5a28-4d5f-afe3-6b70c92dfa57
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\gameFolder\updateGame.bru
+
+======================================================================================
+meta {
+  name: updateGame
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://127.0.0.1:3000/api/games/{{idGame}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "gameName": "Doom Eternal",
+    "gameAgeLimit": 13
+  }
+}
+
+vars:pre-request {
+  idGame: 9893caa6-5a28-4d5f-afe3-6b70c92dfa57
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\createUser.bru
+
+======================================================================================
+meta {
+  name: createUser
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://127.0.0.1:3000/api/users/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "leUserQuiDoiDisparaitr",
+    "password": "RoriLePlusBo",
+    "birthDate": "2003-08-03"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\deleteUser.bru
+
+======================================================================================
+meta {
+  name: deleteUser
+  type: http
+  seq: 5
+}
+
+delete {
+  url: http://127.0.0.1:3000/api/users/{{userId}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  userId: 5db5ce4d-6272-476f-bba7-ed3cab1520ef
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\folder.bru
+
+======================================================================================
+meta {
+  name: UserFolder
+  seq: 2
+}
+
+auth {
+  mode: inherit
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\getAllUsers.bru
+
+======================================================================================
+meta {
+  name: getAllUsers
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://127.0.0.1:3000/api/users/
+  body: none
+  auth: inherit
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\getUserById.bru
+
+======================================================================================
+meta {
+  name: getUserById
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://127.0.0.1:3000/api/users/{{idUser}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwZTM5NGQ0Ni02ZjJhLTRhM2UtYmRmYi0yOTFmZjNjOGJjNjAiLCJpYXQiOjE3NjIxMzUzMzQsImV4cCI6MTc2MjIyMTczNH0.StcdJzreBhg_Ex1W9ytq0bSyY5GHFZovt9pEKYBY4hc
+}
+
+vars:pre-request {
+  idUser: bdaaef84-9f9f-4cd3-ae0e-e414208cddb7
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\updateUser.bru
+
+======================================================================================
+meta {
+  name: updateUser
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://127.0.0.1:3000/api/users/{{userId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "username": "LevraiRori",
+    "password": "RoriLePluBo2toulétan",
+    "birthDate": "2003-08-03"
+  }
+}
+
+vars:pre-request {
+  userId: bdaaef84-9f9f-4cd3-ae0e-e414208cddb7
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\userGameFolder\addGameToUser.bru
+
+======================================================================================
+meta {
+  name: addGameToUser
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://127.0.0.1:3000/api/users/games
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "idUser":"fd9b1c66-2c2d-4e1b-a2b0-53e2e6eaf8dd",
+    "idGame":"9893caa6-5a28-4d5f-afe3-6b70c92dfa57"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+0
+======================================================================================
+
+Contenu du fichier : bruno\UserFolder\userGameFolder\folder.bru
+
+======================================================================================
+meta {
+  name: userGameFolder
+  seq: 6
+}
+
+auth {
+  mode: inherit
+}
+0
 ======================================================================================
 
 Contenu du fichier : config\db.js
@@ -103,6 +539,228 @@ Contenu du fichier : config\mongo.js
 import 'dotenv/config';
 
 export const mongoUri = `mongodb://${process.env.MONGO_USER}:${process.env.MONGO_PASSWORD}@${process.env.MONGO_HOST}:${process.env.MONGO_PORT}/${process.env.MONGO_NAME}?authSource=admin`0
+======================================================================================
+
+Contenu du fichier : controllers\authController.js
+
+======================================================================================
+import { authService } from "../services/indexService.js";
+
+export async function register(req, res, next) {
+  try {
+    const { username, password, birthDate } = req.body;
+    const result = await authService.register({ username, password, birthDate });
+    res.status(201).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function login(req, res, next) {
+  try {
+    const { username, password } = req.body;
+    const result = await authService.login({ username, password });
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+}0
+======================================================================================
+
+Contenu du fichier : controllers\gameController.js
+
+======================================================================================
+import { gameService } from "../services/indexService.js";
+
+export async function createGame(req, res, next) {
+  try {
+    const { gameName, gameAgeLimit } = req.body;
+    const game = await gameService.createGame({ gameName, gameAgeLimit });
+    res.status(201).json(game); 
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getGameById(req, res, next) {
+  try {
+    const { id } = req.params;
+    const game = await gameService.getGameById(id);
+    res.status(200).json(game);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function updateGame(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { gameName, gameAgeLimit } = req.body;
+    const updatedGame = await gameService.updateGame(id, { gameName, gameAgeLimit });
+    res.status(200).json(updatedGame);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function deleteGame(req, res, next) {
+  try {
+    const { id } = req.params;
+    await gameService.deleteGame(id);
+    res.status(204).send(); 
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getAllGames(req, res, next) {
+  try {
+    const games = await gameService.getAllGames();
+    res.status(200).json(games);
+  } catch (error) {
+    next(error);
+  }
+}
+0
+======================================================================================
+
+Contenu du fichier : controllers\userController.js
+
+======================================================================================
+import { userService } from "../services/indexService.js";
+
+// === Users ===
+
+export async function createUser(req, res, next) {
+  try {
+    const { username, password, birthDate , role } = req.body;
+    const user = await userService.createUser({ username, password, birthDate , role });
+    res.status(201).json(user);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getUserById(req, res, next) {
+  try {
+    const { id } = req.params;
+    const user = await userService.getUserById(id);
+    res.status(200).json(user);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function updateUser(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { username, password, birthDate , role } = req.body;
+    const user = await userService.updateUser(id, { username, password, birthDate, role });
+    res.status(200).json(user);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function deleteUser(req, res, next) {
+  try {
+    const { id } = req.params;
+    const result = await userService.deleteUser(id);
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getAllUsers(req, res, next) {
+  try {
+    const users = await userService.getAllUsers();
+    res.status(200).json(users);
+  } catch (error) {
+    next(error);
+  }
+}
+
+// === User ↔ Games ===
+
+export async function addGameToUser(req, res, next) {
+  try {
+    const { idUser, idGame } = req.body;
+    const result = await userService.addGameToUser({ idUser, idGame });
+    res.status(201).json(result);
+  } catch (error) {
+    console.error("Impossible d'ajouter un jeu à ce user", error);
+    next(error);
+  }
+}
+
+export async function getUserGames(req, res, next) {
+  try {
+    const { id } = req.params;
+    const games = await userService.getUserGames(id);
+    res.status(200).json(games);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function removeGameFromUser(req, res, next) {
+  try {
+    const { idUser, idGame } = req.body;
+    const result = await userService.removeGameFromUser({ idUser, idGame });
+    res.status(200).json(result);
+  } catch (error) {
+    next(error);
+  }
+}
+0
+======================================================================================
+
+Contenu du fichier : controllers\userGameConfigController.js
+
+======================================================================================
+import { userGameConfigService } from "../services/indexService.js";
+
+// export async function createUserGameConfig(req, res, next) {
+//   try {
+//     const data = req.body;
+//     const newConfig = await userGameConfigService.createUserGameConfig(data);
+//     res.status(201).json(newConfig);
+//   } catch (error) {
+//     next(error);
+//   }
+// }
+
+export async function getUserGameConfigById(req, res, next) {
+  try {
+    const { id } = req.params;
+    const config = await userGameConfigService.getUserGameConfigById(id);
+    res.status(200).json(config);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function updateUserGameConfig(req, res, next) {
+  try {
+    const { id } = req.params;
+    const data = req.body;
+    const updated = await userGameConfigService.updateUserGameConfig(id, data);
+    res.status(200).json(updated);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function deleteUserGameConfig(req, res, next) {
+  try {
+    const { id } = req.params;
+    await userGameConfigService.deleteUserGameConfig(id);
+    res.status(204).send();
+  } catch (error) {
+    next(error);
+  }
+}0
 ======================================================================================
 
 Contenu du fichier : docker-compose.yml
@@ -138,22 +796,124 @@ volumes:
 0
 ======================================================================================
 
-Contenu du fichier : middlewares\auth.js
+Contenu du fichier : errors\api.error.js
 
 ======================================================================================
+export class ApiError extends Error {
+  constructor(message, statusCode) {
+    super(message);
+    this.statusCode = statusCode;
+  }
+}
+
+export class ConflictError extends ApiError {
+  constructor(message) {
+    super(message, 409);
+  }
+}
+
+export class NotFoundError extends ApiError {
+  constructor(message) {
+    super(message, 404);
+  }
+}
+
+export class UnauthorizedError extends ApiError {
+  constructor(message) {
+    super(message, 403);
+  }
+}
+
+
+UnauthorizedError
+export class BadRequestError extends ApiError {
+  constructor(message) {
+    super(message, 400);
+  }
+}0
+======================================================================================
+
+Contenu du fichier : errors\index.error.js
+
+======================================================================================
+export * as GameError from "./api.error.js";
+export * as UserError from "./api.error.js";
+export * as ConfigError from "./api.error.js";
 0
+======================================================================================
+
+Contenu du fichier : middlewares\authMiddleware.js
+
+======================================================================================
+import jwt from "jsonwebtoken";
+import { UserError } from "../errors/index.error.js";
+
+export function authenticateToken(req, res, next) {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    throw new UserError.UnauthorizedError("Token manquant ou invalide");
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded;
+    next();
+  } catch (error) {
+    throw new UserError.UnauthorizedError("Token invalide ou expiré");
+  }
+}0
+======================================================================================
+
+Contenu du fichier : middlewares\authSelfOrAdminMiddlewares.js
+
+======================================================================================
+export function authorizeSelfOrAdmin(req, res, next) {
+  const isAdmin = false
+  const userIdFromToken = req.user.id;       // extracted from JWT
+  const userIdFromParams = req.params.id;    // from URL
+
+  const userRoleFromParam = req.params.role
+  if(userRoleFromParam == "admin"){
+    isAdmin = true
+  }
+
+  if (userIdFromToken !== userIdFromParams && !isAdmin) {
+    return res.status(403).json({ error: "Accès interdit" });
+  }
+
+  next();
+}0
+======================================================================================
+
+Contenu du fichier : middlewares\errorMiddleware.js
+
+======================================================================================
+import { GameError , RoleError , UserError , ConfigError } from "../errors/index.error.js";
+
+export async function errorHandler(error , req , res , next){
+    if ((error instanceof GameError.ApiError) || (error instanceof RoleError.ApiError) || (error instanceof UserError.ApiError) || (error instanceof ConfigError.ApiError))  {
+      res.status(error.statusCode).json({ error: error.message });
+    } 
+    else {
+        res.status(500).json({ error: error.message });
+    }
+
+}0
 ======================================================================================
 
 Contenu du fichier : models\gameModel.js
 
 ======================================================================================
 import { DataTypes } from "sequelize";
-import { sequelize } from "../config/db";
+import { sequelize } from "../config/db.js";
 
 const gameModel = sequelize.define("game", {
     game_id: {
         primaryKey: true,
-        type: DataTypes.UUIDV4,
+        type: DataTypes.UUID,
         defaultValue: DataTypes.UUIDV4, 
     },
     gameName: {
@@ -161,7 +921,7 @@ const gameModel = sequelize.define("game", {
         allowNull: false,
         unique: true
     },
-    gamesAgeLimit:{
+    gameAgeLimit:{
         type:DataTypes.INTEGER,
         allowNull:false,
         unique:false,
@@ -177,24 +937,11 @@ export default gameModel;
 Contenu du fichier : models\index.js
 
 ======================================================================================
-import gameModel from "./gameModel";
-import roleModel from "./roleModel";
-import userModel from "./userModel";
-import userGameModel from "./userGameModel";
-import userRoleModel from "./userRoleModel";
+import gameModel from "./gameModel.js";
+import userModel from "./userModel.js";
+import userGameModel from "./userGameModel.js";
 const associate = () => {
-  
-  roleModel.belongsToMany(userModel, {
-    through: userRoleModel,
-    foreignKey: "id_role",
-    as: "user"
-  });
 
-  userModel.belongsToMany(roleModel, {
-    through: userRoleModel,
-    foreignKey: "id_user",
-    as: "role"
-  });
 
   gameModel.belongsToMany(userModel, {
     through: userGameModel,
@@ -213,34 +960,10 @@ export { associate };
 0
 ======================================================================================
 
-Contenu du fichier : models\roleModel.js
-
-======================================================================================
-import { DataTypes } from "sequelize";
-import { sequelize } from "../config/db";
-
-const roleModel = sequelize.define("role", {
-    role_id: {
-        primaryKey: true,
-        type: DataTypes.INTEGER,
-        autoIncrement: true
-    },
-    roleName: {
-        type: DataTypes.STRING,
-        allowNull: false,
-        unique: true
-    }});
-
-export default roleModel;
-
-0
-======================================================================================
-
 Contenu du fichier : models\userGameConfigModel.js
 
 ======================================================================================
 import mongoose from "mongoose";
-import { v4 } from "uuid";
 
 // Schéma des DLC
 const dlcSchema = new mongoose.Schema({
@@ -306,13 +1029,13 @@ export default GameConfigModel;
 Contenu du fichier : models\userGameModel.js
 
 ======================================================================================
-import sequelize from "../config/database.js";
+import {sequelize} from "../config/db.js";
 import { DataTypes } from "sequelize";
 
 const userGameModel = sequelize.define("user_game", {
-    idConfig: { type: DataTypes.UUIDV4, primaryKey: true , allownull:false},
-    idUser: { type: DataTypes.UUIDV4, primaryKey: true , allownull:false },
-    idGame: { type: DataTypes.UUIDV4, primaryKey: true , allownull:false},
+    idConfig: { type: DataTypes.UUID, primaryKey: true , allownull:false},
+    idUser: { type: DataTypes.UUID, primaryKey: true , allownull:false },
+    idGame: { type: DataTypes.UUID, primaryKey: true , allownull:false},
 }, { timestamps: false });
 
 export default userGameModel;
@@ -323,12 +1046,12 @@ Contenu du fichier : models\userModel.js
 
 ======================================================================================
 import { DataTypes } from "sequelize";
-import { sequelize } from "../config/db";
+import { sequelize } from "../config/db.js";
 
 const userModel = sequelize.define("user", {
     user_id: {
         primaryKey: true,
-        type: DataTypes.UUIDV4,
+        type: DataTypes.UUID,
         defaultValue: DataTypes.UUIDV4, 
     },
     username: {
@@ -343,25 +1066,34 @@ const userModel = sequelize.define("user", {
     birthDate: {
         type: DataTypes.DATE,
         allowNull: false,
-    }});
+    },
+    role: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: "user"
+    },
+});
 
 export default userModel;
 
 0
 ======================================================================================
 
-Contenu du fichier : models\userRoleModel.js
+Contenu du fichier : readme.md
 
 ======================================================================================
-import sequelize from "../config/database.js";
-import { DataTypes } from "sequelize";
+Pour l’installation :
 
-const userRoleModel = sequelize.define("user_role", {
-  idRole: { type: DataTypes.INTEGER, primaryKey: true , allownull:false },
-  idUser: { type: DataTypes.UUIDV4, primaryKey: true , allownull:false},
-}, { timestamps: false });
+Avant de lancer le projet assurez vous d’avoir installé node et un programme permettant de lancer et gérer des conteneur docker (ex: docker desktop)
 
-export default userRoleModel;
+ouvrez le dossier contenant le code et installer les dépendances , pour ce faire , ouvrez un terminal et rendez vous à la racine du dossier contenant le code puis tapez les commandes suivantes dans l’ordre: 
+
+npm install
+docker-compose up -d
+node server.js
+
+
+il est conseillé d'avoir installé bruno pour le test des routes api , il suffit juste d'importer le dossier bruno (à la racine du dossier contenant le code).
 0
 ======================================================================================
 
@@ -370,16 +1102,16 @@ Contenu du fichier : repositories\gameRepository.js
 ======================================================================================
 import gameModel from "../models/gameModel.js";
 
-export async function createGame({ gameName, gamesAgeLimit }) {
-  const game = await gameModel.create({ gameName, gamesAgeLimit });
+export async function createGame({ gameName, gameAgeLimit }) { //
+  const game = await gameModel.create({ gameName, gameAgeLimit });
   return game;
 }
 
-export async function getGameById(id) {
+export async function getGameById(id) {    //
   return await gameModel.findByPk(id) || null;
 }
 
-export async function updateGame(id, values) {
+export async function updateGame(id, values) {  //
   const game = await getGameById(id);
   if (!game) {
     return null;
@@ -387,7 +1119,7 @@ export async function updateGame(id, values) {
   return await game.update(values);
 }
 
-export async function deleteGame(id) {
+export async function deleteGame(id) {  // 
   const game = await getGameById(id);
   if (!game) {
     return null;
@@ -396,7 +1128,7 @@ export async function deleteGame(id) {
   return await game.destroy()
 }
 
-export async function getAllGames() {
+export async function getAllGames() { //
   return await gameModel.findAll();
 }
 
@@ -408,46 +1140,13 @@ export async function gameExists(gameName) {
 0
 ======================================================================================
 
-Contenu du fichier : repositories\roleRepository.js
+Contenu du fichier : repositories\indexRepository.js
 
 ======================================================================================
-import roleModel from "../models/roleModel.js";
-
-export async function createRole({ roleName }) {
-  const role = await roleModel.create({ roleName });
-  return role;
-}
-
-export async function getRoleById(id) {
-  return await roleModel.findByPk(id) || null
-}
-
-export async function updateRole(id, values) {
-  const role = await getRoleById(id);
-  if (!role) {
-    return null;
-  }
-  return await role.update(values);
-}
-
-export async function deleteRole(id) {
-  const role = await getRoleById(id);
-  if (!role) {
-    return null;
-  }
-
-  return await role.destroy()
-}
-
-export async function getAllRoles() {
-  return await roleModel.findAll();
-}
-
-export async function roleExists(roleName) {
-  const role = await roleModel.findOne({ where: { roleName } });
-  return Boolean(role);
-}
-
+export * as gameRepository from "./gameRepository.js";
+export * as userRepository from "./userRepository.js";
+export * as userGameConfigRepository from "./userGameConfigRepository.js";
+export * as userGameRepository from "./userGameRepository.js";
 0
 ======================================================================================
 
@@ -456,18 +1155,29 @@ Contenu du fichier : repositories\userGameConfigRepository.js
 ======================================================================================
 import userGameConfigModel from "../models/userGameConfigModel.js"
 
-export async function CreateUserGameConfig(data) {
-  try {
-    if (!data.idConfig) {
-      throw new Error("idConfig est requis pour créer une GameConfig");
-    }
+
+
+export async function createUserGameConfig(data) {
 
     const newConfig = await userGameConfigModel.create(data);
     return newConfig;
-  } catch (error) {
-    console.error("Erreur lors de la création d'une GameConfig :", error);
-    throw error;
-  }
+}
+
+export async function getUserGameConfigById(id) {
+    const config = await userGameConfigModel.findOne({ idConfig: id });
+    return config || null;
+}
+
+export async function updateUserGameConfig(id, data) {
+    return await userGameConfigModel.findOneAndUpdate(
+        { idConfig: id },
+        { $set: data },
+    );
+}
+
+export async function deleteUserGameConfig(id) {
+    const result = await userGameConfigModel.deleteOne({ idConfig: id });
+    return result;
 }
 0
 ======================================================================================
@@ -479,15 +1189,28 @@ import userGameModel from "../models/userGameModel.js"
 import userModel from "../models/userModel.js";
 import gameModel from "../models/gameModel.js";
 import { v4 as uuidv4 } from "uuid";
-import CreateUserGameConfig from "../repositories/userGameConfigRepository.js";
+import {createUserGameConfig , deleteUserGameConfig} from "../repositories/userGameConfigRepository.js";
 
 
-export async function addGameToUser({ userId, gameId}){
-    const configId = uuidv4();
-    const gameModel = await userGameModel.create({idConfig: configId, idUser: userId , idGame: gameId})
-    const userGameConfig = await CreateUserGameConfig({configId})
+
+export async function addGameToUser({ userId, gameId }) {
+  const configId = uuidv4();
+
+  try {
+    const userGame = await userGameModel.create({
+      idConfig: configId,
+      idUser: userId,
+      idGame: gameId,
+    });
+
+    await createUserGameConfig({ idConfig: configId });
+
+    return userGame;
+  } catch (error) {
+    console.error("Unable to add game + config:", error);
+    throw error;
+  }
 }
-
 
 export async function getUserGames(userId) {
   return await gameModel.findAll({
@@ -498,6 +1221,26 @@ export async function getUserGames(userId) {
       attributes: [],
     },
   });
+}
+
+export async function removeGameFromUser({ userId, gameId }) {
+  try {
+    const link = await userGameModel.findOne({ where: { idUser : userId, idGame : gameId} });
+    if (!link) {
+      throw new Error("Ce jeu n'est pas associé à cet utilisateur");
+    }
+
+    const { idConfig } = link;
+
+    await deleteUserGameConfig(idConfig);
+
+    await userGameModel.destroy({ where: { idUser:userId, idGame: gameId } });
+
+    return { message: "Jeu retiré avec succès" };
+  } catch (error) {
+    console.error("Impossible de retirer le jeu et la config du jeu:", error);
+    throw error;
+  }
 }0
 ======================================================================================
 
@@ -506,13 +1249,17 @@ Contenu du fichier : repositories\userRepository.js
 ======================================================================================
 import userModel from "../models/userModel.js";
 
-export async function createUser({ username, password, birthDate }) {
-  const user = await userModel.create({ username, password, birthDate });
+export async function createUser({ username, password, birthDate , role }) {
+  const user = await userModel.create({ username, password, birthDate, role });
   return user;
 }
 
 export async function getUserById(id) {
   return await userModel.findByPk(id) || null;
+}
+
+export async function getUserByUsername(username) {
+  return await userModel.findOne({ where: { username } });
 }
 
 export async function updateUser(id, values) {
@@ -544,28 +1291,87 @@ export async function userExists(username) {
 0
 ======================================================================================
 
-Contenu du fichier : repositories\userRoleRepository.js
+Contenu du fichier : routes\authRoutes.js
 
 ======================================================================================
-import userRoleModel from "../models/userRoleModel.js"
-import userModel from "../models/userModel.js";
-import roleModel from "../models/roleModel.js";
+import express from "express";
+import * as authController from "../controllers/authController.js";
 
-export async function addRoleToUser({roleId , userId}){
-    return await userRoleModel.create({idRole: roleId, idUser: userId})
-}
+const router = express.Router();
 
+router.post("/register", authController.register);
+router.post("/login", authController.login);
 
-export async function getUserRoles(userId) {
-  return await roleModel.findAll({
-    include: {
-      model: userModel,
-      through: userRoleModel,
-      where: { idUser: userId },
-      attributes: [],
-    },
-  });
-}0
+export default router;0
+======================================================================================
+
+Contenu du fichier : routes\gameRoutes.js
+
+======================================================================================
+import express from "express";
+import * as gameController from "../controllers/gameController.js";
+
+const router = express.Router();
+
+// basic game CRUD
+router.post("/", gameController.createGame); // testé
+router.get("/", gameController.getAllGames); // testé
+router.get("/:id", gameController.getGameById); // testé
+router.put("/:id", gameController.updateGame); // testé
+router.delete("/:id", gameController.deleteGame); // testé
+
+export default router;0
+======================================================================================
+
+Contenu du fichier : routes\roleRoutes.js
+
+======================================================================================
+import express from "express";
+import * as roleController from "../controllers/roleController.js";
+
+const router = express.Router();
+
+// basic game CRUD
+router.post("/", roleController.createRole); // testé
+router.get("/", roleController.getAllRoles); // testé
+router.get("/:id", roleController.getRoleById); // testé
+router.put("/:id", roleController.updateRole); // testé
+router.delete("/:id", roleController.deleteRole); // testé
+
+export default router;
+0
+======================================================================================
+
+Contenu du fichier : routes\userRoutes.js
+
+======================================================================================
+import express from "express";
+import * as userController from "../controllers/userController.js";
+import { authenticateToken } from "../middlewares/authMiddleware.js";
+import { authorizeSelfOrAdmin } from "../middlewares/authSelfOrAdminMiddlewares.js";
+
+const router = express.Router();
+
+// basic user CRUD
+// router.post("/", userController.createUser); // testé  mais remplacé par register dans la logique d'authentification
+router.get("/",authenticateToken,authorizeSelfOrAdmin, userController.getAllUsers); // testé
+router.get("/:id",authenticateToken,authorizeSelfOrAdmin, userController.getUserById); // testé
+router.put("/:id",authenticateToken,authorizeSelfOrAdmin, userController.updateUser); // testé
+router.delete("/:id",authenticateToken,authorizeSelfOrAdmin, userController.deleteUser); //testé
+
+router.use(authenticateToken);
+
+// User AND Roles
+router.post("/roles",authenticateToken,authorizeSelfOrAdmin, userController.addRoleToUser);
+router.get("/:id/roles",authenticateToken,authorizeSelfOrAdmin, userController.getUserRoles);
+router.delete("/roles",authenticateToken,authorizeSelfOrAdmin, userController.removeRoleFromUser);
+
+// User AND Games
+router.post("/games",authenticateToken,authorizeSelfOrAdmin, userController.addGameToUser);
+router.get("/:id/games",authenticateToken,authorizeSelfOrAdmin, userController.getUserGames);
+router.delete("/games",authenticateToken,authorizeSelfOrAdmin, userController.removeGameFromUser);
+
+export default router;0
 ======================================================================================
 
 Contenu du fichier : server.js
@@ -575,6 +1381,10 @@ import { sequelize } from "./config/db.js";
 import mongoose from 'mongoose';
 import express from "express";
 import { mongoUri } from "./config/mongo.js";
+import userRoutes from "./routes/userRoutes.js";
+import gameRoutes from "./routes/gameRoutes.js";
+import roleRoutes from "./routes/roleRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import 'dotenv/config';
 
 
@@ -582,7 +1392,7 @@ console.log('MongoDB URI:', mongoUri); // ← Ajoutez cette ligne
 
 
 try {
-  await sequelize.authenticate();
+await sequelize.sync({ alter: true });;
   console.log('Connection to postgreDB has been established successfully.');
 } catch (error) {
   console.error('Unable to connect to the database:', error);
@@ -596,13 +1406,314 @@ try {
 }
 
 const app = express();
+app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.send('test test');
-});
+app.use("/api/users", userRoutes);
+app.use("/api/games", gameRoutes);
+app.use("/api/roles",roleRoutes);
+app.use("/api/auth", authRoutes);
+
+
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
+0
+======================================================================================
+
+Contenu du fichier : services\authService.js
+
+======================================================================================
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import { userRepository } from "../repositories/indexRepository.js";
+import { UserError } from "../errors/index.error.js";
+import 'dotenv/config';
+
+export async function register({ username, password, birthDate }) {
+  if (await userRepository.userExists(username)) {
+    throw new UserError.ConflictError("Ce nom d'utilisateur est déjà utilisé");
+  }
+
+  if (!username || username.length > 255) {
+    throw new UserError.BadRequestError("Le nom doit compter entre 1 et 250 caractères");
+  }
+
+  if (!password || password.length < 7) {
+    throw new UserError.BadRequestError("Le mot de passe doit faire au moins 7 caractères");
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const user = await userRepository.createUser({ username, password: hashedPassword, birthDate , role: "user" });
+
+  // Create token
+  const token = jwt.sign({ userId: user.user_id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+
+  return { user, token };
+}
+
+export async function login({ username, password }) {
+  const user = await userRepository.getUserByUsername(username);
+  if (!user) {
+    throw new UserError.NotFoundError("Utilisateur introuvable");
+  }
+
+  const validPassword = await bcrypt.compare(password, user.password);
+  if (!validPassword) {
+    throw new UserError.BadRequestError("Mot de passe incorrect");
+  }
+
+  const token = jwt.sign({ userId: user.user_id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });
+
+  return { user, token };
+}
+0
+======================================================================================
+
+Contenu du fichier : services\gameService.js
+
+======================================================================================
+import {gameRepository} from "../repositories/indexRepository.js";
+import { GameError } from "../errors/index.error.js";
+
+
+export async function createGame({ gameName, gameAgeLimit }) {
+
+    if (await gameRepository.gameExists(gameName)){
+        throw new GameError.ConflictError("Impossible de l'ajouter, le jeu existe déja.")
+    }
+    if (!gameName || gameName.length > 255){
+        throw new GameError.BadRequestError("Impossible d'ajouter le jeu, le nom doit compter entre 1 et 250 caractères")
+    }
+
+    const game = await gameRepository.createGame({ gameName, gameAgeLimit });
+
+    return game;
+}
+
+export async function getGameById(id) {
+  const game =  await gameRepository.getGameById(id);
+
+  if (!game){
+    throw new GameError.NotFoundError("le jeu n'existe pas")
+  }
+
+  return {
+    id : game.id,
+    gameName : game.gameName,
+    gameAgeLimit: game.gameAgeLimit
+  }
+}
+
+
+export async function updateGame(id, { gameName, gameAgeLimit }) {
+    if (await gameRepository.gameExists(gameName)){
+        throw new GameError.ConflictError("Impossible de changer pour ce nom, celui-ci est déja pris")
+    }
+    if (!gameName || gameName.length > 255){
+        throw new GameError.BadRequestError("Impossible d'ajouter le jeu, le nom doit compter entre 1 et 250 caractères")
+    }
+    if (gameAgeLimit > 18){
+        throw new GameError.BadRequestError("La limite maximum est de 18 ans")
+    }
+
+  const game = await gameRepository.updateGame(id, {
+    gameName,
+    gameAgeLimit,
+  });
+
+  return game;
+}
+
+
+export async function deleteGame(id){
+    if (!await getGameById(id)){
+        throw new GameError.NotFoundError("le jeu n'existe pas");
+    }
+
+    return (await gameRepository.deleteGame(id));
+}
+
+export async function getAllGames(){
+    return await gameRepository.getAllGames()
+
+}
+0
+======================================================================================
+
+Contenu du fichier : services\indexService.js
+
+======================================================================================
+export * as gameService from "./gameService.js"
+export * as userGameConfigService from "./userGameConfigService.js"
+export * as userService from "./userService.js"
+export * as authService from "./authService.js"0
+======================================================================================
+
+Contenu du fichier : services\userGameConfigService.js
+
+======================================================================================
+import { ConfigError } from "../errors/index.error.js";
+import { userGameConfigRepository } from "../repositories/indexRepository.js";
+
+
+export async function createUserGameConfig(data){
+    if(!data.idConfig){
+        throw new ConfigError.BadRequestError("les données nécessaires à la création de la config ne sont pas réunis");
+    }
+    return await userGameConfigRepository.createUserGameConfig(data)
+}
+
+export async function getUserGameConfigById(id){
+    const userGameConfig = await userGameConfigRepository.getUserGameConfigById(id)
+    if(!userGameConfig){
+        throw new ConfigError.NotFoundError("config introuvable");  
+    }
+    return userGameConfig
+}
+
+export async function updateUserGameConfig(id, data){
+    if(!id){
+        throw new ConfigError.BadRequestError("l'id est requis");
+    }
+    return await userGameConfigRepository.updateUserGameConfig(id, data)
+}
+
+
+export async function deleteUserGameConfig(id){
+    const gameConfig = await userGameConfigRepository.getUserGameConfigById(id)
+    if (!gameConfig){
+        throw new ConfigError.NotFoundError("la config n'existe pas");
+    }
+    return await userGameConfigRepository.deleteUserGameConfig(id)
+}0
+======================================================================================
+
+Contenu du fichier : services\userService.js
+
+======================================================================================
+import { GameError, UserError } from "../errors/index.error.js";
+import { userRepository , userGameRepository, gameRepository } from "../repositories/indexRepository.js";
+import bcrypt from "bcrypt";
+
+
+export async function createUser({ username, password, birthDate , role }) {
+
+    if (await userRepository.userExists(username)){
+        throw new UserError.ConflictError("Ce nom d'utilisateur est déja utilisé")
+    }
+    if (!username || username.length > 255){
+        throw new UserError.BadRequestError("Le nom doit compter entre 1 et 250 caractères")
+    }
+    if (!password || password.length < 7){
+        throw new UserError.BadRequestError("Le mot de passe doit faire au moins 7 caractères")
+    }
+    if (!birthDate){
+        throw new UserError.BadRequestError("L'année de naissance est obligatoire")
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+
+
+    const user = await userRepository.createUser({ username, password:hashedPassword, birthDate , role });
+
+    return user;
+}
+
+export async function getUserById(id) {
+  const user =  await userRepository.getUserById(id);
+
+  if (!user){
+    throw new UserError.NotFoundError("cet utilisatur n'existe pas")
+  }
+
+  return {
+    id : user.id,
+    username : user.username,
+    password : user.password,
+    birthDate : user.birthDate
+  }
+}
+
+
+export async function updateUser(id, { username, password, birthDate , role }) {
+    if (await userRepository.userExists(username)){
+        throw new UserError.ConflictError("Ce nom d'utilisateur est déja utilisé")
+    }
+    if (!username || username.length > 255){
+        throw new UserError.BadRequestError("Le nom doit compter entre 1 et 250 caractères")
+    }
+    if (!password || password.length < 7){
+        throw new UserError.BadRequestError("Le mot de passe doit faire au moins 7 caractères")
+    }
+    if (!birthDate){
+        throw new UserError.BadRequestError("L'année de naissance est obligatoire")
+    }
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await userRepository.updateUser(id, { username, password:hashedPassword, birthDate , role });
+
+    return user;
+}
+
+export async function deleteUser(id){
+    if (!await getUserById(id)){
+        throw new UserError.NotFoundError("Cet utilisteur n'existe pas");
+    }
+
+    return (await userRepository.deleteUser(id)).dataValues;
+}
+
+export async function getAllUsers(){
+    const userList = await userRepository.getAllUsers()
+    if(!userList){
+        throw new UserError.NotFoundError("Aucun utilisateur n'a été trouvé");
+        
+    }
+    return userList;
+}
+
+// méthodes pour tables liés :
+
+// userGames :
+
+export async function addGameToUser({idUser , idGame}){
+    const user = await userRepository.getUserById(idUser)
+    const game = await gameRepository.getGameById(idGame)
+    if(!user){
+        throw new UserError.NotFoundError("l'utilisateur n'existe pas");
+    }
+    if(!game){
+        throw new GameError.NotFoundError("Ce jeu n'existe pas");  
+    }
+    const existing = await userGameModel.findOne({ where: { idUser, idGame } });
+    if (existing){
+         throw new GameError.ConflictError("L'utilisateur possède déjà ce jeu");
+    }
+    return userGameRepository.addGameToUser({ userId: idUser, gameId: idGame })
+}
+
+export async function getUserGames(id) {
+  const games = await userGameRepository.getUserGames(id);
+  if (!games.length) throw new GameError.NotFoundError("Aucun jeu trouvé pour cet utilisateur");
+  return games;
+}
+
+
+export async function removeGameFromUser({ idUser, idGame }) {
+  const user = await userRepository.getUserById(idUser);
+  const game = await gameRepository.getGameById(idGame);
+
+  if (!user) throw new UserError.NotFoundError("L'utilisateur n'existe pas");
+  if (!game) throw new GameError.NotFoundError("Le jeu n'existe pas");
+
+  const removed = await userGameRepository.removeGameFromUser({ userId: idUser, gameId: idGame });
+
+  if (!removed) throw new GameError.NotFoundError("Ce jeu n'est pas associé à cet utilisateur");
+
+  return { message: "Jeu retiré avec succès" };
+}
+
+
 0

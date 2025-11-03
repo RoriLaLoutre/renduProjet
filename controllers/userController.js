@@ -4,8 +4,8 @@ import { userService } from "../services/indexService.js";
 
 export async function createUser(req, res, next) {
   try {
-    const { username, password, birthDate } = req.body;
-    const user = await userService.createUser({ username, password, birthDate });
+    const { username, password, birthDate , role } = req.body;
+    const user = await userService.createUser({ username, password, birthDate , role });
     res.status(201).json(user);
   } catch (error) {
     next(error);
@@ -25,8 +25,8 @@ export async function getUserById(req, res, next) {
 export async function updateUser(req, res, next) {
   try {
     const { id } = req.params;
-    const { username, password, birthDate } = req.body;
-    const user = await userService.updateUser(id, { username, password, birthDate });
+    const { username, password, birthDate , role } = req.body;
+    const user = await userService.updateUser(id, { username, password, birthDate, role });
     res.status(200).json(user);
   } catch (error) {
     next(error);
@@ -52,38 +52,6 @@ export async function getAllUsers(req, res, next) {
   }
 }
 
-// === User ↔ Roles ===
-
-export async function addRoleToUser(req, res, next) {
-  try {
-    const { idUser, idRole } = req.body;
-    const result = await userService.addRoleToUser({ idUser, idRole });
-    res.status(201).json(result);
-  } catch (error) {
-    next(error);
-  }
-}
-
-export async function getUserRoles(req, res, next) {
-  try {
-    const { id } = req.params;
-    const roles = await userService.getUserRoles(id);
-    res.status(200).json(roles);
-  } catch (error) {
-    next(error);
-  }
-}
-
-export async function removeRoleFromUser(req, res, next) {
-  try {
-    const { idUser, idRole } = req.body;
-    const result = await userService.removeRoleFromUser({ idUser, idRole });
-    res.status(200).json(result);
-  } catch (error) {
-    next(error);
-  }
-}
-
 // === User ↔ Games ===
 
 export async function addGameToUser(req, res, next) {
@@ -92,7 +60,7 @@ export async function addGameToUser(req, res, next) {
     const result = await userService.addGameToUser({ idUser, idGame });
     res.status(201).json(result);
   } catch (error) {
-    console.error("❌ addGameToUser error:", error);
+    console.error("Impossible d'ajouter un jeu à ce user", error);
     next(error);
   }
 }

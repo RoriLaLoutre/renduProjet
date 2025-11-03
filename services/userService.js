@@ -1,9 +1,9 @@
-import { GameError, RoleError, UserError } from "../errors/index.error.js";
-import { userRepository , userGameRepository , userRoleRepository , roleRepository , gameRepository } from "../repositories/indexRepository.js";
+import { GameError, UserError } from "../errors/index.error.js";
+import { userRepository , userGameRepository, gameRepository } from "../repositories/indexRepository.js";
 import bcrypt from "bcrypt";
 
 
-export async function createUser({ username, password, birthDate }) {
+export async function createUser({ username, password, birthDate , role }) {
 
     if (await userRepository.userExists(username)){
         throw new UserError.ConflictError("Ce nom d'utilisateur est déja utilisé")
@@ -22,7 +22,7 @@ export async function createUser({ username, password, birthDate }) {
 
 
 
-    const user = await userRepository.createUser({ username, password:hashedPassword, birthDate });
+    const user = await userRepository.createUser({ username, password:hashedPassword, birthDate , role });
 
     return user;
 }
@@ -43,7 +43,7 @@ export async function getUserById(id) {
 }
 
 
-export async function updateUser(id, { username, password, birthDate }) {
+export async function updateUser(id, { username, password, birthDate , role }) {
     if (await userRepository.userExists(username)){
         throw new UserError.ConflictError("Ce nom d'utilisateur est déja utilisé")
     }
@@ -57,7 +57,7 @@ export async function updateUser(id, { username, password, birthDate }) {
         throw new UserError.BadRequestError("L'année de naissance est obligatoire")
     }
     const hashedPassword = await bcrypt.hash(password, 10);
-    const user = await userRepository.updateUser(id, { username, password:hashedPassword, birthDate });
+    const user = await userRepository.updateUser(id, { username, password:hashedPassword, birthDate , role });
 
     return user;
 }
@@ -80,46 +80,6 @@ export async function getAllUsers(){
 }
 
 // méthodes pour tables liés :
-
-// userRoles : 
-
-export async function addRoleToUser({idRole, idUser}){
-    const user = await userRepository.getUserById(idUser)
-    const role = await roleRepository.getRoleById(idRole)
-    if(!user){
-        throw new UserError.NotFoundError("l'utilisateur n'existe pas");
-    }
-    if(!role){
-        throw new RoleError.NotFoundError("Le role n'existe pas");  
-    }
-    const existing = await userRoleModel.findOne({ where: { idRole, idUser } });
-    if (existing){
-        throw new RoleError.ConflictError("L'utilisateur possède déjà ce rôle");
-    }
-    return userRoleRepository.addRoleToUser({ roleId: idRole, userId: idUser })
-}
-
-export async function getUserRoles(id) {
-  const roles = await userRoleRepository.getUserRoles(id);
-  if (!roles.length) throw new UserError.NotFoundError("Aucun role trouvé pour cet utilisateur");
-  return roles;
-}
-
-
-export async function removeRoleFromUser({ idUser, idRole }) {
-  const user = await userRepository.getUserById(idUser);
-  const role = await roleRepository.getRoleById(idRole);
-
-  if (!user) throw new UserError.NotFoundError("L'utilisateur n'existe pas");
-  if (!role) throw new RoleError.NotFoundError("Le rôle n'existe pas");
-
-  const removed = await userRoleRepository.removeRoleFromUser({ userId: idUser, roleId: idRole });
-
-  if (!removed) throw new RoleError.NotFoundError("Ce rôle n'est pas attribué à cet utilisateur");
-
-  return { message: "Rôle retiré avec succès" };
-}
-
 
 // userGames :
 

@@ -4,7 +4,6 @@ import express from "express";
 import { mongoUri } from "./config/mongo.js";
 import userRoutes from "./routes/userRoutes.js";
 import gameRoutes from "./routes/gameRoutes.js";
-import roleRoutes from "./routes/roleRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import 'dotenv/config';
 
@@ -31,7 +30,6 @@ app.use(express.json());
 
 app.use("/api/users", userRoutes);
 app.use("/api/games", gameRoutes);
-app.use("/api/roles",roleRoutes);
 app.use("/api/auth", authRoutes);
 
 

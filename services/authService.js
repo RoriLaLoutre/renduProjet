@@ -18,7 +18,7 @@ export async function register({ username, password, birthDate }) {
   }
 
   const hashedPassword = await bcrypt.hash(password, 10);
-  const user = await userRepository.createUser({ username, password: hashedPassword, birthDate });
+  const user = await userRepository.createUser({ username, password: hashedPassword, birthDate , role: "user" });
 
   // Create token
   const token = jwt.sign({ userId: user.user_id }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN });

@@ -19,7 +19,13 @@ const userModel = sequelize.define("user", {
     birthDate: {
         type: DataTypes.DATE,
         allowNull: false,
-    }});
+    },
+    role: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: "user"
+    },
+});
 
 export default userModel;
 

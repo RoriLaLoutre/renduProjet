@@ -1,7 +1,7 @@
 import userModel from "../models/userModel.js";
 
-export async function createUser({ username, password, birthDate }) {
-  const user = await userModel.create({ username, password, birthDate });
+export async function createUser({ username, password, birthDate , role }) {
+  const user = await userModel.create({ username, password, birthDate, role });
   return user;
 }
 
